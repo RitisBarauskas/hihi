@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Все вакансии {{ company.name }} на ХиХи</title>
+</head>
+<body>
+<h1>{{ company.name }}</h1>
+
+
+<p>{{ company.description }}</p>
+<p>{{ company.city }}</p>
+<p>{{ company.address }}</p>
+<h2>Вакансии компании</h2>
+<ul>
+    {% for job in jobs %}
+        <li>
+            <a href="{% url 'vacancies:job_detail' job.id %}">{{ job.title }}</a>
+            <p>
+                salary: <b>{{ job.salary }}</b> <br>
+                skills: {% for skill in job.skills %}{{ skill }} {% if not forloop.last %}, {% endif %}{% endfor %}
+            </p>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>
