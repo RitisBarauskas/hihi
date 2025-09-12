@@ -18,7 +18,7 @@
             <a href="{% url 'vacancies:job_detail' job.id %}">{{ job.title }}</a>
             <p>
                 salary: <b>{{ job.salary }}</b> <br>
-                skills: {% for skill in job.skills %}{{ skill }} {% if not forloop.last %}, {% endif %}{% endfor %}
+                skills: {% for skill in job.skills.all %}{{ skill }} {% if not forloop.last %}, {% endif %}{% endfor %}
             </p>
         </li>
     {% endfor %}

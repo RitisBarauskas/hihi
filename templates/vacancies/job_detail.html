@@ -12,7 +12,7 @@
         <li>{{ job.category_ids }}</li>
         <li>{% if job.is_remote %} Удаленная {% else %} В офисе {% endif %}</li>
         <li>{% if job.is_full_time %} Полный день {% else %} Частичная занятость {% endif %}</li>
-        <li>skills: {% for skill in job.skills %}{{ skill }} {% if not forloop.last %}, {% endif %}{% endfor %}</li>
+        <li>skills: {% for skill in job.skills.all %}<font color="{{ skill.color }}">{{ skill }}</font> {% if not forloop.last %}, {% endif %}{% endfor %}</li>
         <li>salary: <b>{{ job.salary }}</b></li>
     </ul>
 

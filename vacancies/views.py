@@ -1,34 +1,30 @@
-from django.http import Http404
-from django.shortcuts import render
+from django.shortcuts import render, get_object_or_404
+from django.views.generic import ListView
 
-from vacancies import database
+from vacancies.models import Job, Company
 
 
-def index(request):
-    jobs = database.get_jobs()
-    return render(request, 'vacancies/index.html', context={'jobs': jobs})
+class IndexView(ListView):
+    model = Job
+    template_name = 'vacancies/index.html'
+    context_object_name = 'jobs'
+
+    def get_queryset(self):
+        return Job.objects.prefetch_related('skills', 'company__jobs').all()
 
 
 def job_detail(request, job_id: int):
-    jobs = database.get_jobs()
-    job = next((job for job in jobs if job['id'] == job_id), None)
-    if not job:
-        raise Http404('Job not found')
+    job = get_object_or_404(Job, id=job_id)
 
     return render(request, 'vacancies/job_detail.html', context={'job': job})
 
 
 def company_detail(request, company_id: int):
-    companies = database.get_companies()
-    company = next((company for company in companies if company['id'] == company_id), None)
-    if not company:
-        raise Http404('Company not found')
-
-    jobs = database.get_jobs()
-    company_jobs = [job for job in jobs if job['company_id'] == company_id]
+    company = get_object_or_404(Company, id=company_id)
+    jobs = company.jobs.all()
 
     return render(
         request,
         'vacancies/company_detail.html',
-        context={'company': company, 'jobs': company_jobs},
+        context={'company': company, 'jobs': jobs},
     )
